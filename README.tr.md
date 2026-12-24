@@ -54,6 +54,41 @@ Ters yön de çalışır. Codex'e şunu söyle:
 
 > Bu planı ccrelay ile "api work" adlı Claude oturumuma gönder, ne düşündüğünü sor.
 
+## Çalışma şekilleri
+
+Hepsi için tek kural var: **kodu tek ajan yazar, diğeri planlar ya da inceler.** Aynı dosyaları düzenleyen iki ajan
+birbirinin işini bozar.
+
+| İstediğin | Codex'i böyle aç | Şunu söyle |
+|---|---|---|
+| Claude yazsın, Codex incelesin | `codex --sandbox read-only` | Claude'a: "Değişikliklerimi Codex'e incelet, hangi bulguların doğru olduğunu söyle." |
+| Birlikte plan, sonra kod | `codex --sandbox read-only` | Claude'a: "Planı Codex'le tartış ve bana göster. Onaylarsam kodu sen yaz, Codex incelesin." |
+| Claude yönetsin, Codex yazsın | `codex --sandbox workspace-write -a on-request` | Claude'a: "Bunu planla, kodu Codex'e yazdır, sonucu incele." |
+| Codex yönetsin, Claude yazsın | `codex --sandbox read-only` | Codex'e: "Bunu planla, işi ccrelay ile "api work" adlı Claude oturumuma ver, bildirdiği sonucu incele." |
+
+İlki uçtan uca denendi. Diğerleri aynı mesajları kullanır ama daha az denendi; ilk birkaç turu izle.
+
+**İzni işin yapıldığı yerde ver.** Köprüden gelen mesaj hiçbir zaman senin onayın sayılmaz. Kodu Codex yazacaksa bunu
+Codex oturumunun kendisine bir kez yaz:
+
+> Claude'dan ccrelay ile gelen kod işlerini yalnızca bu klasörde yapabilirsin.
+
+**Kod yazan Codex'e ayrı bir kopya ver.** Ayrı bir Git worktree, onun değişikliklerini Claude'unkilerden ayırır:
+
+```bash
+git worktree add ../projem-codex -b codex-work
+codex -C ../projem-codex --sandbox workspace-write -a on-request
+```
+
+Korumalı alan Codex'in orada commit atmasını engelleyebilir; Claude incelesin ve commit etsin ya da sen yap.
+
+**Uzun konuşmalarda mesaj sınırını yükselt.** Dört mesaj, iki soru ve iki cevap demektir. Birlikte plan yaparken
+Claude'a ccrelay'i `CCRELAY_MAX_MESSAGES=12` ile çalıştırmasını söyle. Saatlik sınır değişmez.
+
+**Codex yönetirken onay penceresi bekle.** Claude oturumu izin sormadan çalışıyorsa Claude Code, Codex'in başlattığı her
+mesajı sana sorar; cevap vermezsen (varsayılan beş dakika sonra) mesajı düşürür. Claude yönetirken Codex'in cevapları bu
+adım olmadan gelir.
+
 ## Nasıl çalışır
 
 | Yön | Yol |

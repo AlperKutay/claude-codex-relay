@@ -54,6 +54,41 @@ It works the other way too. Tell Codex:
 
 > Send this plan to my "api work" Claude session through ccrelay and ask what it thinks.
 
+## Ways to work
+
+One rule covers all of them: **one agent writes the code, the other plans or reviews.** Two agents editing the same
+files get in each other's way.
+
+| You want | Open Codex with | Say this |
+|---|---|---|
+| Claude writes, Codex reviews | `codex --sandbox read-only` | to Claude: "Have Codex review my changes, then tell me which findings hold up." |
+| Plan together, then code | `codex --sandbox read-only` | to Claude: "Work out a plan with Codex and show it to me. Once I approve it, write the code and have Codex review it." |
+| Claude leads, Codex writes | `codex --sandbox workspace-write -a on-request` | to Claude: "Plan this, have Codex write it, then review the result." |
+| Codex leads, Claude writes | `codex --sandbox read-only` | to Codex: "Plan this, give the work to my "api work" Claude session through ccrelay, then review what it reports." |
+
+The first one is tested end to end. The others use the same messages but have had less use, so watch the first few rounds.
+
+**Give permission where the work happens.** A relayed message never counts as your approval. If Codex is to write code,
+type it once in the Codex session itself:
+
+> You may do the coding tasks that arrive from Claude through ccrelay, in this folder only.
+
+**Give a writing Codex its own copy.** A separate Git worktree keeps its edits away from Claude's:
+
+```bash
+git worktree add ../my-project-codex -b codex-work
+codex -C ../my-project-codex --sandbox workspace-write -a on-request
+```
+
+The sandbox may stop Codex from committing there; let Claude review and commit, or do it yourself.
+
+**Raise the message limit for longer talks.** Four messages are two questions and two answers. For planning together,
+tell Claude to run ccrelay with `CCRELAY_MAX_MESSAGES=12`. The hourly limit stays.
+
+**Expect approval prompts when Codex leads.** If the Claude session bypasses permission prompts, Claude Code asks you
+about each message Codex starts and drops it when you do not answer (after five minutes by default). When Claude leads,
+Codex's answers come back without that step.
+
 ## How it works
 
 | Direction | Path |
