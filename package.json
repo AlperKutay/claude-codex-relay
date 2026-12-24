@@ -1,0 +1,13 @@
+{
+  "name": "claude-codex-relay",
+  "version": "0.1.0",
+  "description": "A small local relay that lets open Claude Code and Codex CLI sessions message each other, with a hard message limit.",
+  "type": "module",
+  "bin": { "ccrelay": "bin/ccrelay.mjs" },
+  "files": ["bin", "src", "skills", "README.md", "README.tr.md", "LICENSE"],
+  "scripts": { "test": "node --test --test-timeout=30000 test/*.test.mjs" },
+  "engines": { "node": ">=20" },
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/AlperKutay/claude-codex-relay.git" },
+  "keywords": ["claude-code", "codex", "codex-cli", "mcp", "ai-agents"]
+}
