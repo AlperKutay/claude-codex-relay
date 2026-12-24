@@ -83,7 +83,8 @@ bunları kendi oturum geçmişinde tutar.
   ajanın yazdığını ve senin onayın olmadığını söyleyerek başlar, ama bir modeli buna uymaya zorlayan bir şey yoktur.
   Gerçek sınır Codex'in korumalı alanıdır: bir şeyleri değiştirmesini istemiyorsan `--sandbox read-only` kullan.
 - **Claude Code'un gelen mesaj kuralları açık kalır.** İzin sormadan çalışan bir oturum, Codex'in başlattığı mesajı
-  almadan önce sana sorar. ccrelay bu ayarı değiştirmez.
+  almadan önce sana sorar. Diğer oturumlar mesajı doğrudan alır; Codex açık
+  oturumların hepsini listeleyip mesaj atabilir. ccrelay bu ayarları değiştirmez.
 - **Yeni kapattığın bir oturum yine de cevap verebilir.** Codex'in arka plan servisi onu bir süre yüklü tutabilir; o
   zaman açıldığı korumalı alan ve izin ayarlarıyla, başında kimse yokken çalışır. Servisin bıraktığı oturum ise mesajı
   sen onu açana kadar bekletir. ccrelay, Codex'ten bir oturumu sürdürmesini hiç istemez.
@@ -103,7 +104,7 @@ bunları kendi oturum geçmişinde tutar.
 npm test   # taklit claude ve codex programları; gerçek oturumlara dokunulmaz
 ```
 
-Cevap yolunda bilinmesi gereken bir ayrıntı var: hâlâ çalışan bir Codex turu dışarıdan `interrupted` görünür, bu yüzden
-yalnızca `completed` bitiş sayılır.
+Cevap yolunda bilinmesi gereken bir ayrıntı var: Codex CLI 0.179.0'da hâlâ çalışan bir tur dışarıdan
+`interrupted` göründü, bu yüzden yalnızca `completed` bitiş sayılır.
 
 MIT. Anthropic veya OpenAI ile bağlantısı yoktur.

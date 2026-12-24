@@ -83,7 +83,8 @@ them in their own session histories.
   starts by saying that another agent wrote it and that it is not your approval, but nothing forces a model to respect
   that. The real boundary is Codex's sandbox: use `--sandbox read-only` unless you want it to change things.
 - **Claude Code's inbound rules stay on.** A session that bypasses permission prompts asks you before it takes a message
-  Codex started. ccrelay does not change that setting.
+  Codex started. Other sessions take it directly, and Codex can list and
+  message every open one. ccrelay does not change these settings.
 - **A session you just closed may still answer.** Codex's background service can keep it loaded, and it then works with
   the sandbox and approval settings it was opened with, with nobody watching. One the service no longer holds keeps the
   message until you open it. ccrelay never asks Codex to resume a session.
@@ -103,7 +104,7 @@ them in their own session histories.
 npm test   # stand-in claude and codex programs; no real session is touched
 ```
 
-The answer path depends on one detail worth knowing: seen from outside, a Codex turn that is still running reads
-`interrupted`, so only `completed` counts as an end.
+The answer path depends on one detail worth knowing: in Codex CLI 0.179.0 a turn that is
+still running was seen from outside as `interrupted`, so only `completed` counts as an end.
 
 MIT. Not affiliated with Anthropic or OpenAI.

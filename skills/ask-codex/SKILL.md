@@ -6,6 +6,7 @@ description: Message an open Codex CLI session through ccrelay, for a second opi
 # Talk to an open Codex session
 
 1. Run `ccrelay list` and pick the Codex session the user means. If more than one fits, ask the user.
+   Never write to a session the user did not mean: even a closed one may start working, with its own permissions.
 2. Send the question on stdin, so the shell changes nothing in it. The command waits for Codex and prints its answer:
 
    ```bash
